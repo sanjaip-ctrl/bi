@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Maryannina narozeninová výprava 🎂✨</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffb6f2, #a06bff, #ff80c0, #66ccff);
+      background-size: 600% 600%;
+      animation: gradient 15s ease infinite;
+    }
+    @keyframes gradient {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+    h1 {font-size: 2.4em; text-shadow:0 0 12px #ff66cc,0 0 25px #ff99ff;}
+    .btn {
+      background: #ff66cc;
+      border: none;
+      padding: 12px 22px;
+      font-size: 1.1em;
+      margin: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      transition: 0.3s;
+      box-shadow: 0 0 12px rgba(255, 100, 200, 0.7);
+    }
+    .btn:hover {background:#ff99dd; transform:scale(1.1);}
+    .hidden {display:none;}
+    .message {font-size:1.2em; margin-top:25px; animation:fadeIn 1s ease-in;}
+    @keyframes fadeIn {from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);}}
+    .final {font-size:1.4em; font-weight:bold; color:#ffe066; text-shadow:0 0 15px #fff,0 0 30px #ff66ff;}
+  </style>
+</head>
+<body>
+  <h1>🌸 Maryannina 15. narozeninová výprava 🎂✨</h1>
+  <p>Vydej se na kouzelnou cestu a odemkni své přání! 🧚</p>
+
+  <!-- Start -->
+  <div id="step0" class="message">
+    Maryanne stojí na křižovatce dvou bran 🌌.  
+    <br><br>
+    <button class="btn" onclick="choose('party')">🎈 Vejít do narozeninového sálu</button>
+    <button class="btn" onclick="choose('forest')">🌳 Vydat se do kouzelného lesa</button>
+  </div>
+
+  <!-- Party Hall -->
+  <div id="party" class="hidden message">
+    V sále tančí přátelé a zpívají 🎶.  
+    V rohu svítí dort a vedle něj kouzelný králík 🐰.  
+    <br><br>
+    <button class="btn" onclick="choose('cake')">🎂 Jít k dortu</button>
+    <button class="btn" onclick="choose('rabbit')">🐰 Poslechnout králíka</button>
+  </div>
+
+  <div id="cake" class="hidden message final">
+    Dort se rozzáří stovkami světel ✨🎂.  
+    „Maryanne, ať je tvých 15 let sladkých a kouzelných!“ 💖  
+  </div>
+
+  <div id="rabbit" class="hidden message">
+    Králík skočí do tajných dveří a zve tě 🐇➡️.  
+    <br><br>
+    <button class="btn" onclick="choose('garden')">🌸 Následovat do kouzelné zahrady</button>
+  </div>
+
+  <div id="garden" class="hidden message final">
+    Zahrada kvete tisíci růžemi 🌹. Víly zpívají:  
+    „Maryanne, ať tvůj život rozkvétá každý den!“ 🌸🎶  
+  </div>
+
+  <!-- Forest -->
+  <div id="forest" class="hidden message">
+    V lese září světlušky ✨. Víla ti nabízí dvě cesty:  
+    <br><br>
+    <button class="btn" onclick="choose('castle')">🏰 Do nebeského zámku</button>
+    <button class="btn" onclick="choose('river')">🌊 K třpytivé řece</button>
+  </div>
+
+  <div id="castle" class="hidden message">
+    V zámku najdeš jednorožce 🦄. Ten ti ukáže dvě brány:  
+    <br><br>
+    <button class="btn" onclick="choose('rainbow')">🌈 Přes duhový most</button>
+    <button class="btn" onclick="choose('stars')">🌠 Do hvězdné brány</button>
+  </div>
+
+  <div id="rainbow" class="hidden message final">
+    Duha tě vede do paláce barev 🌈.  
+    „Maryanne, ať tvůj život září všemi barvami radosti!“ 🌸🌈  
+  </div>
+
+  <div id="stars" class="hidden message final">
+    V hvězdné bráně slyšíš kosmický hlas 🌌:  
+    „Maryanne, ať tvé sny letí ke hvězdám!“ ✨🚀  
+  </div>
+
+  <div id="river" class="hidden message">
+    Řeka zpívá melodii 🐟🎶. Na druhém břehu je jeskyně.  
+    <br><br>
+    <button class="btn" onclick="choose('cave')">🪙 Vstoupit do jeskyně pokladů</button>
+  </div>
+
+  <div id="cave" class="hidden message final">
+    Jeskyně září drahokamy 💎. Na trůnu leží koruna 👑:  
+    „Maryanne, jsi královnou tohoto dobrodružství!“ 🎉👑  
+  </div>
+
+  <script>
+    function choose(path) {
+      document.querySelectorAll('.message').forEach(el => el.classList.add('hidden'));
+      document.getElementById(path).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
